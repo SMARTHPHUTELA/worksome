@@ -10,6 +10,7 @@ import { UiTagComponent } from '../../shared/ui/ui-tag/ui-tag.component';
 import { UiModalComponent } from '../../shared/ui/ui-modal/ui-modal.component';
 import { UiBadgeComponent } from '../../shared/ui/ui-badge/ui-badge.component';
 import { PostComposerComponent } from '../post-composer/post-composer.component';
+import { UiConfirmDialogComponent, ConfirmDialogData } from '../../shared/ui/ui-confirm-dialog/ui-confirm-dialog.component';
 
 export interface DetailDialogData { postId: string; }
 
@@ -427,14 +428,36 @@ getMoodColor(mood: string): 'primary' | 'danger' | 'success' | 'warning' | 'mute
     });
   }
 
-  deletePost(): void {
-    if (!this.post) return;
-    if (confirm('Delete this meme? This cannot be undone.')) {
-      this.dataService.deletePost(this.post.id);
-      this.snackBar.open('Meme deleted.', '✕', { duration: 2000 });
+//   deletePost(): void {
+//     if (!this.post) return;
+//     if (confirm('Delete this meme? This cannot be undone.')) {
+//       this.dataService.deletePost(this.post.id);
+//       this.snackBar.open('Meme deleted.', '✕', { duration: 2000 });
+//       this.dialogRef.close({ deleted: true });
+//     }
+//   }
+deletePost(): void {
+  if (!this.post) return;
+
+  const confirmRef = this.dialog.open(UiConfirmDialogComponent, {
+    width: '360px',
+    panelClass: 'dark-dialog',
+    data: {
+      title: 'Delete this meme?',
+      message: 'This will permanently remove the meme from the feed. Everyone loses this masterpiece.',
+      confirmLabel: 'Yes, delete it',
+      cancelLabel: 'Keep it',
+    } as ConfirmDialogData
+  });
+
+  confirmRef.afterClosed().subscribe(confirmed => {
+    if (confirmed) {
+      this.dataService.deletePost(this.post!.id);
+      this.snackBar.open('Meme deleted. 🗑️', '✕', { duration: 2500 });
       this.dialogRef.close({ deleted: true });
     }
-  }
+  });
+}
 
   relativeTime(iso: string): string {
     const diff = Date.now() - new Date(iso).getTime();
