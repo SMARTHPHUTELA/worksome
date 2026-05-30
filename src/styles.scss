@@ -1,1 +1,149 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+:root {
+  --primary: #6c47ff;
+  --primary-light: #ede9ff;
+  --accent: #ff6b6b;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --bg: #0f0f13;
+  --surface: #1a1a24;
+  --surface-2: #23232f;
+  --border: #2e2e3e;
+  --text-primary: #f0f0f5;
+  --text-secondary: #9090a8;
+  --text-muted: #5a5a72;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+.mat-mdc-dialog-container {
+  --mdc-dialog-container-color: var(--surface) !important;
+  --mdc-dialog-subhead-color: var(--text-primary) !important;
+  --mdc-dialog-supporting-text-color: var(--text-secondary) !important;
+}
+
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: var(--surface-2) !important;
+  --mdc-snackbar-supporting-text-color: var(--text-primary) !important;
+}
+
+.dark-dialog .mat-mdc-dialog-container {
+  --mdc-dialog-container-color: #1a1a24;
+  border: 1px solid #2e2e3e;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.mat-mdc-menu-panel {
+  background: #1a1a24 !important;
+  border: 1px solid #2e2e3e !important;
+
+  .mat-mdc-menu-item {
+    color: #f0f0f5 !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 13px !important;
+    &:hover { background: #23232f !important; }
+  }
+}
+
+// Force dark theme on ALL Material dialogs
+.cdk-overlay-container {
+  .cdk-overlay-backdrop {
+    background: rgba(0, 0, 0, 0.65) !important;
+  }
+}
+
+.dark-dialog {
+  .mat-mdc-dialog-container {
+    --mdc-dialog-container-color: #1a1a24 !important;
+    --mdc-dialog-subhead-color: #f0f0f5 !important;
+    --mdc-dialog-supporting-text-color: #9090a8 !important;
+    border-radius: 14px !important;
+    border: 1px solid #2e2e3e !important;
+    overflow: hidden !important;
+  }
+
+  .mdc-dialog__surface {
+    background: #1a1a24 !important;
+    border-radius: 14px !important;
+  }
+}
+
+// Force dark on ALL form fields inside dialogs
+.cdk-overlay-container {
+  // Input fields
+  .mdc-text-field--outlined {
+    --mdc-outlined-text-field-outline-color: #2e2e3e !important;
+    --mdc-outlined-text-field-focus-outline-color: #6c47ff !important;
+    --mdc-outlined-text-field-label-text-color: #9090a8 !important;
+    --mdc-outlined-text-field-input-text-color: #f0f0f5 !important;
+    --mdc-outlined-text-field-container-color: #23232f !important;
+
+    .mdc-text-field__input { color: #f0f0f5 !important; }
+    .mdc-floating-label    { color: #9090a8 !important; }
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing { border-color: #2e2e3e !important; }
+  }
+
+  // Select dropdowns
+  .mat-mdc-select {
+    --mat-select-trigger-text-color: #f0f0f5 !important;
+    --mat-select-panel-background-color: #1a1a24 !important;
+    color: #f0f0f5 !important;
+  }
+
+  // Select panel options
+  .mat-mdc-option {
+    --mat-option-label-text-color: #f0f0f5 !important;
+    --mat-option-selected-state-label-text-color: #a78bff !important;
+    background: #1a1a24 !important;
+    &:hover { background: #23232f !important; }
+  }
+
+  // Error messages
+  .mat-mdc-form-field-error {
+    color: #ff6b6b !important;
+  }
+
+  // Hint text
+  .mat-mdc-form-field-hint {
+    color: #5a5a72 !important;
+  }
+}
+
+// Select panel that renders outside dialog
+.mat-mdc-select-panel {
+  background: #1a1a24 !important;
+  border: 1px solid #2e2e3e !important;
+  border-radius: 8px !important;
+
+  .mat-mdc-option {
+    color: #f0f0f5 !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 13px !important;
+    &:hover, &:focus { background: #23232f !important; }
+    &.mdc-list-item--selected {
+      background: rgba(108, 71, 255, 0.1) !important;
+      color: #a78bff !important;
+    }
+  }
+}
